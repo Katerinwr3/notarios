@@ -9,7 +9,7 @@ import { decrypt, SESSION_COOKIE } from "@/lib/session";
  * DAL (`@/lib/dal`). Aquí solo se lee la cookie, sin tocar la base de datos.
  */
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = ["/login", "/registro", "/recuperar"];
 
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

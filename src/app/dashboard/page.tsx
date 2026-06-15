@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 const ROLE_LABELS: Record<string, string> = {
   notario: "Notario",
   secretario: "Secretario/a",
+  usuario: "Usuario",
 };
 
 export default async function DashboardPage() {
