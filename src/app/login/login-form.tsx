@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import PasswordInput from "@/components/password-input";
 import { login, type LoginState } from "@/app/actions/auth";
 
 const initialState: LoginState = {};
@@ -52,14 +53,12 @@ export default function LoginForm() {
         >
           Contraseña
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           placeholder="••••••••"
           aria-invalid={Boolean(state.fieldErrors?.password)}
-          className="rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
         {state.fieldErrors?.password && (
           <p className="text-xs text-red-600 dark:text-red-400">

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import PasswordInput from "@/components/password-input";
 import { register, type RegisterState } from "@/app/actions/auth";
 
 const initialState: RegisterState = {};
@@ -99,14 +100,12 @@ export default function RegisterForm() {
         <label htmlFor="password" className={labelClass}>
           Contraseña
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           placeholder="••••••••"
           aria-invalid={Boolean(errors?.password)}
-          className={inputClass}
         />
         {errors?.password ? (
           <ul className="list-inside list-disc space-y-0.5 text-xs text-red-600 dark:text-red-400">
@@ -126,14 +125,12 @@ export default function RegisterForm() {
         <label htmlFor="confirmPassword" className={labelClass}>
           Confirmar contraseña
         </label>
-        <input
+        <PasswordInput
           id="confirmPassword"
           name="confirmPassword"
-          type="password"
           autoComplete="new-password"
           placeholder="••••••••"
           aria-invalid={Boolean(errors?.confirmPassword)}
-          className={inputClass}
         />
         {errors?.confirmPassword && (
           <p className={errorClass}>{errors.confirmPassword}</p>
