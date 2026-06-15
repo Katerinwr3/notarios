@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { login, type LoginState } from "@/app/actions/auth";
 
 const initialState: LoginState = {};
@@ -65,6 +66,12 @@ export default function LoginForm() {
             {state.fieldErrors.password}
           </p>
         )}
+        <Link
+          href="/recuperar"
+          className="self-end text-xs text-zinc-500 underline-offset-2 transition hover:text-amber-700 hover:underline dark:text-zinc-400 dark:hover:text-amber-500"
+        >
+          ¿Olvidaste tu contraseña?
+        </Link>
       </div>
 
       <button
@@ -74,6 +81,16 @@ export default function LoginForm() {
       >
         {pending ? "Ingresando…" : "Ingresar"}
       </button>
+
+      <p className="text-center text-xs text-zinc-500 dark:text-zinc-400">
+        ¿No tienes cuenta?{" "}
+        <Link
+          href="/registro"
+          className="font-medium text-amber-700 underline-offset-2 hover:underline dark:text-amber-500"
+        >
+          Registrarse
+        </Link>
+      </p>
     </form>
   );
 }
